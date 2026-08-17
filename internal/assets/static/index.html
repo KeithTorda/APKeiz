@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APKeiz — Web to Android APK Converter</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="cyber-deepspace">
+    <div class="bg-stars"></div>
+    <div class="cyber-grid-overlay"></div>
+
+    <div class="app-layout">
+        <!-- Top Navbar -->
+        <header class="hud-header">
+            <div class="brand-section">
+                <div class="brand-avatar-box">
+                    <img src="avatarkeiz.png" alt="APKeiz Logo" class="brand-avatar-img">
+                </div>
+                <div class="brand-text">
+                    <h1 class="brand-title">APKeiz</h1>
+                    <p class="brand-sub">Web to Android APK Converter</p>
+                </div>
+            </div>
+
+            <div class="hud-telemetry">
+                <div class="hud-stat">
+                    <span class="stat-label">Build Type</span>
+                    <span class="stat-val val-purple" id="hudBuildMode">Debug APK</span>
+                </div>
+                <div class="hud-stat">
+                    <span class="stat-label">Status</span>
+                    <span class="stat-val stat-online"><span class="pulse-dot"></span>Ready</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace-grid">
+            <!-- Left: Settings & Forms -->
+            <section class="forge-panel">
+                <!-- Source Tabs -->
+                <div class="cyber-tabs">
+                    <button class="cyber-tab active" data-tab="url">
+                        <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        <span class="tab-label">Website URL</span>
+                    </button>
+                    <button class="cyber-tab" data-tab="html">
+                        <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        <span class="tab-label">HTML Code</span>
+                    </button>
+                    <button class="cyber-tab" data-tab="upload">
+                        <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <span class="tab-label">Upload Files</span>
+                    </button>
+                </div>
+
+                <!-- Tab 1: URL Mode -->
+                <div class="tab-content active" id="tab-url">
+                    <div class="cyber-card">
+                        <div class="card-header">
+                            <span class="card-title">Website URL</span>
+                            <span class="card-chip">Online Website</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="inputUrl">Enter your Website or Web App URL</label>
+                            <input type="url" id="inputUrl" placeholder="https://example.com" value="https://news.ycombinator.com">
+                            <span class="input-help">Converts your live website into a fast, installable Android APK app.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: HTML Mode -->
+                <div class="tab-content" id="tab-html">
+                    <div class="cyber-card">
+                        <div class="card-header">
+                            <span class="card-title">HTML & CSS Code</span>
+                            <span class="card-chip">Offline HTML</span>
+                        </div>
+                        <div class="editor-grid">
+                            <div class="editor-col">
+                                <label>HTML</label>
+                                <textarea id="inputHtml" spellcheck="false" class="cyber-textarea"><div class="welcome-box">
+  <h2>Welcome to My Android App</h2>
+  <p>Created with APKeiz Converter.</p>
+  <button onclick="showMessage()">Click Me</button>
+</div></textarea>
+                            </div>
+                            <div class="editor-col">
+                                <label>CSS</label>
+                                <textarea id="inputCss" spellcheck="false" class="cyber-textarea">body {
+  background: #0a0d1d;
+  color: #00f0ff;
+  font-family: sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+}
+.welcome-box {
+  text-align: center;
+  padding: 24px;
+  border: 1px solid #00f0ff;
+  border-radius: 12px;
+  background: #050711;
+}
+button {
+  background: #00f0ff;
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 14px;
+}</textarea>
+                            </div>
+                            <div class="editor-col">
+                                <label>JavaScript</label>
+                                <textarea id="inputJs" spellcheck="false" class="cyber-textarea">function showMessage() {
+  alert("Hello! Your Android app is working perfectly.");
+}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Upload Mode -->
+                <div class="tab-content" id="tab-upload">
+                    <div class="cyber-card">
+                        <div class="card-header">
+                            <span class="card-title">Upload Project Files</span>
+                            <span class="card-chip">Multi-file Project</span>
+                        </div>
+                        <div class="dropzone" id="dropzone">
+                            <svg class="drop-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            <div class="drop-title">Drag and drop your HTML, CSS, JS, and image files here</div>
+                            <div class="drop-subtitle">or click the button below to browse</div>
+                            <input type="file" id="fileInput" multiple style="display:none">
+                            <button type="button" class="btn-secondary" onclick="document.getElementById('fileInput').click()">Browse Files</button>
+                        </div>
+                        <div class="file-list" id="uploadedFileList"></div>
+                    </div>
+                </div>
+
+                <!-- App Information -->
+                <div class="cyber-card">
+                    <div class="card-header">
+                        <span class="card-title">App Information</span>
+                        <span class="card-chip">Configuration</span>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="input-group">
+                            <label for="appName">App Name</label>
+                            <input type="text" id="appName" value="My App" placeholder="e.g. My App">
+                        </div>
+                        <div class="input-group">
+                            <label for="packageId">Package ID</label>
+                            <input type="text" id="packageId" value="com.apkeiz.app" placeholder="e.g. com.mycompany.app">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-3">
+                        <div class="input-group">
+                            <label for="versionCode">Version Code</label>
+                            <input type="number" id="versionCode" value="1" min="1">
+                        </div>
+                        <div class="input-group">
+                            <label for="versionName">Version Name</label>
+                            <input type="text" id="versionName" value="1.0.0">
+                        </div>
+                        <div class="input-group">
+                            <label for="themeColor">Status Bar Color</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="themeColorPicker" value="#0a0d1d">
+                                <input type="text" id="themeColor" value="#0a0d1d">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="icon-config-row">
+                        <div class="icon-preview-box">
+                            <img id="iconPreview" src="avatarkeiz.png" alt="App Icon">
+                        </div>
+                        <div class="icon-controls">
+                            <label>App Icon (PNG / JPEG)</label>
+                            <input type="file" id="iconInput" accept="image/png,image/jpeg">
+                            <span class="input-help">Select an icon image for your Android app launcher (defaults to Keiz avatar).</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features & Permissions -->
+                <div class="cyber-card">
+                    <div class="card-header">
+                        <span class="card-title">Features & Permissions</span>
+                        <span class="card-chip">Options</span>
+                    </div>
+
+                    <div class="switches-grid">
+                        <label class="cyber-switch">
+                            <input type="checkbox" id="chkPullRefresh" checked>
+                            <span class="switch-box"></span>
+                            <span class="switch-label">Pull to Refresh</span>
+                        </label>
+                        <label class="cyber-switch">
+                            <input type="checkbox" id="chkPinchZoom" checked>
+                            <span class="switch-box"></span>
+                            <span class="switch-label">Pinch to Zoom</span>
+                        </label>
+                        <label class="cyber-switch">
+                            <input type="checkbox" id="chkTransparentNav" checked>
+                            <span class="switch-box"></span>
+                            <span class="switch-label">Transparent Nav Bar</span>
+                        </label>
+                        <label class="cyber-switch">
+                            <input type="checkbox" id="chkHideScrollbars" checked>
+                            <span class="switch-box"></span>
+                            <span class="switch-label">Hide Scrollbars</span>
+                        </label>
+                        <label class="cyber-switch">
+                            <input type="checkbox" id="chkAllowCleartext" checked>
+                            <span class="switch-box"></span>
+                            <span class="switch-label">Allow HTTP Links</span>
+                        </label>
+                        <label class="cyber-switch">
+                            <input type="checkbox" id="chkBlockAds" checked>
+                            <span class="switch-box"></span>
+                            <span class="switch-label">Block Ads & Trackers</span>
+                        </label>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <div class="card-subtitle">Device Permissions</div>
+                    <div class="switches-grid">
+                        <label class="cyber-switch">
+                            <input type="checkbox" id="chkPermCamera">
+                            <span class="switch-box"></span>
+                            <span class="switch-label">Camera</span>
+                        </label>
+                        <label class="cyber-switch">
+                            <input type="checkbox" id="chkPermMic">
+                            <span class="switch-box"></span>
+                            <span class="switch-label">Microphone</span>
+                        </label>
+                        <label class="cyber-switch">
+                            <input type="checkbox" id="chkPermNotification" checked>
+                            <span class="switch-box"></span>
+                            <span class="switch-label">Notifications</span>
+                        </label>
+                        <label class="cyber-switch">
+                            <input type="checkbox" id="chkPermLocation">
+                            <span class="switch-box"></span>
+                            <span class="switch-label">Location (GPS)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Build Action -->
+                <div class="cyber-card highlight-card">
+                    <div class="card-header">
+                        <span class="card-title">Build App</span>
+                        <span class="card-chip val-cyan">Ready</span>
+                    </div>
+
+                    <div class="build-action-row">
+                        <div class="build-mode-selector">
+                            <label class="radio-label">
+                                <input type="radio" name="buildModeRadio" value="debug" checked>
+                                <span>Debug APK (Install on Phone)</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="buildModeRadio" value="release">
+                                <span>Play Store Release (AAB Bundle)</span>
+                            </label>
+                        </div>
+
+                        <button type="button" id="btnBuild" class="cyber-btn-forge">
+                            <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                            <span class="btn-text">Build APK</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right: Preview & Build Log -->
+            <aside class="telemetry-panel">
+                <!-- Phone Mockup Preview -->
+                <div class="cyber-card mockup-card">
+                    <div class="mockup-header">
+                        <span class="mockup-title">Live Preview</span>
+                        <button type="button" class="btn-mini" id="btnRefreshPreview">
+                            <svg class="mini-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div class="device-frame">
+                        <div class="device-camera-notch"></div>
+                        <div class="device-screen-wrapper">
+                            <iframe id="previewIframe" title="App Preview"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Build Log -->
+                <div class="cyber-card terminal-card">
+                    <div class="terminal-header">
+                        <div class="terminal-lights">
+                            <span class="light red"></span>
+                            <span class="light yellow"></span>
+                            <span class="light green"></span>
+                        </div>
+                        <span class="terminal-title">Build Progress</span>
+                        <span class="terminal-status" id="terminalStatusBadge">Ready</span>
+                    </div>
+
+                    <div class="terminal-body" id="terminalBody">
+                        <div class="terminal-line muted">[System] APKeiz ready.</div>
+                        <div class="terminal-line muted">[Help] Click "Build APK" to start compilation.</div>
+                    </div>
+
+                    <div class="terminal-footer" id="terminalFooter" style="display:none;">
+                        <a id="btnDownloadApk" class="cyber-btn-download" href="#" target="_blank">
+                            <svg class="dl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            <span>Download APK</span>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
