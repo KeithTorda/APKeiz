@@ -33,6 +33,8 @@ func GenAndroidManifest(req types.BuildRequest, hasIcon bool) string {
 	var perms []string
 	perms = append(perms, `    <uses-permission android:name="android.permission.INTERNET" />`)
 	perms = append(perms, `    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />`)
+	perms = append(perms, `    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />`)
+	perms = append(perms, `    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />`)
 
 	if req.PermCamera {
 		perms = append(perms, `    <uses-permission android:name="android.permission.CAMERA" />`)
